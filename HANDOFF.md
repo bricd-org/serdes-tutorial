@@ -3,15 +3,13 @@
 State and next steps for whoever picks this up (human or agent). Update it at the end of every task.
 This file is excluded from the Jekyll site (`_config.yml` → `exclude`).
 
-## No local copy (since 24 Nov 2026)
+## Local copy
 
-The user deleted the local checkout (`/Users/kithminrw/SerDes Project/serdes-tutorial`) to save disk space after
-everything was on GitHub: every branch's commits are on `main` or `interactive-demos`, and both point at the same
-commit. To work on it again, clone into the same folder, which the `serdes` preview in
-`/Users/kithminrw/SerDes Project/.claude/launch.json` expects:
-`git clone git@github.com:bricd-org/serdes-tutorial.git "/Users/kithminrw/SerDes Project/serdes-tutorial"`, then
-`mkdir -p book/_build/tutorial/chapters` before the first LaTeX build. The old local-only branch names are gone;
-their work is all in `main`.
+The SerDes project folder moved to `/Users/kithminrw/BRICD/SerDes Project/`. The user deleted the old checkout on
+24 Nov 2026 to save disk space, and it was cloned again on 7 Dec 2026 into
+`/Users/kithminrw/BRICD/SerDes Project/serdes-tutorial`, the folder the `serdes` preview in
+`/Users/kithminrw/BRICD/SerDes Project/.claude/launch.json` mounts. In a fresh clone run
+`mkdir -p book/_build/tutorial/chapters` before the first LaTeX build.
 
 ## How the site is built (read first)
 
@@ -34,7 +32,7 @@ their work is all in `main`.
   (they cover `chapters/`, `appendices/`, `parts/`, `labs/`, `preface.html`, `references.html`), so any other page
   must say `layout: default` in its front matter. `/demos/` was served bare for this reason until 19 Nov.
 - Preview: Jekyll in Docker (`ruby:3.3`), e.g. `docker run --rm -p 4007:4007 -v "$PWD":/site -v serdes-gems:/usr/local/bundle -w /site ruby:3.3 sh -c 'bundle install && bundle exec jekyll serve --host 0.0.0.0 --port 4007'`
-  → http://localhost:4007/serdes-tutorial/ . `preview_start serdes` runs that from `/Users/kithminrw/SerDes Project/.claude/launch.json`.
+  → http://localhost:4007/serdes-tutorial/ . `preview_start serdes` runs that from `/Users/kithminrw/BRICD/SerDes Project/.claude/launch.json`.
   Revert `Gemfile.lock` after a Docker build.
 - Work on a branch, merge into `main` with a merge commit (see `git log`); a push to `main` deploys the public site.
 - Several Claude sessions may share this folder. For a task of its own use a worktree
@@ -46,6 +44,10 @@ their work is all in `main`.
 ## Book and site: open items outside the demos (updated 24 Nov 2026)
 
 Done since 19 Nov, for context (nothing to do):
+- 7 Dec: the Intro Slides page (`/slides/`, `slides.md`, `assets/slides/`, the deck PDF, `tools/build_slides.py`
+  and `tools/slides_notes.json`) is removed at the user's request; the deck lives in Google Slides only. Appendix E
+  and the bibliography no longer cite Shekhar, Palermo and Hanumolu's *High-Speed Data Links*. `assets/figs/analog/`
+  stays: the deck loads its schematics from there.
 - Section 14.5.3's supply resonance ("Supply and ground pins" and Worked Example 14.3, `we:ch14-pdn`; energy per bit
   is now Worked Example 14.4) is on the site and in the PDF since the Docker rebuild (`9d8bfec`).
 - Chapter 1 has Figure 1.4, per-lane rate against reach for real standards with lines of constant rate × reach, and
